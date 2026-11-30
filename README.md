@@ -34,18 +34,18 @@ SimplePlans was created to address this problem by making health insurance educa
 
 ## Proposed Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| React | User interface |
-| TypeScript | Application logic and type safety |
-| Vite | Development and build tooling |
-| React Router | Client-side navigation |
-| Tailwind CSS | Styling and responsive design |
-| Recharts | Data visualization |
-| Vitest | Unit testing |
-| Playwright | End-to-end testing |
-| GitHub | Version control and project management |
-| Vercel | Application hosting and deployment |
+| Technology   | Purpose                                |
+| ------------ | -------------------------------------- |
+| React        | User interface                         |
+| TypeScript   | Application logic and type safety      |
+| Vite         | Development and build tooling          |
+| React Router | Client-side navigation                 |
+| Tailwind CSS | Styling and responsive design          |
+| Recharts     | Data visualization                     |
+| Vitest       | Unit testing                           |
+| Playwright   | End-to-end testing                     |
+| GitHub       | Version control and project management |
+| Vercel       | Application hosting and deployment     |
 
 ## Architecture
 

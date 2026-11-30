@@ -14,7 +14,7 @@ import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F1E6] text-[#171717]">
+    <div className="min-h-screen flex flex-col bg-cream text-ink">
       <Header />
 
       <main className="flex-1 p-8">

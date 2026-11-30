@@ -7,9 +7,7 @@ function Footer() {
         SimplePlans.
       </Link>
 
-      <p className="mt-2">
-        Health insurance, made human.
-      </p>
+      <p className="mt-2">Health insurance, made human.</p>
 
       <nav aria-label="Footer navigation" className="mt-6 flex flex-wrap gap-4">
         <Link to="/about">About</Link>
@@ -19,9 +17,7 @@ function Footer() {
         <Link to="/disclaimer">Disclaimer</Link>
       </nav>
 
-      <p className="mt-6 text-sm">
-        Made for humans, by a human.
-      </p>
+      <p className="mt-6 text-sm">Made for humans, by a human.</p>
     </footer>
   )
 }
