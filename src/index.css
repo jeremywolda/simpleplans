@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lime: #dfff43;
+  --color-lavender: #b6a1f4;
+  --color-coral: #ff785b;
+  --color-golden: #f5d66d;
+  --color-cream: #f5f1e6;
+  --color-ink: #171717;
+
+  --shadow-brutal: 4px 4px 0 #171717;
+  --shadow-brutal-lg: 8px 8px 0 #171717;
+
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold;
+  }
+
+  button {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
