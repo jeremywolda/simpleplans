@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Logo from '../common/Logo'
 import PageContainer from './PageContainer'
 
 const footerLinks = [
@@ -18,10 +19,9 @@ function Footer() {
             <Link
               to="/"
               aria-label="SimplePlans home"
-              className="inline-block font-display text-3xl font-bold tracking-tighter focus-visible:outline-lime"
+              className="inline-block focus-visible:outline-lime"
             >
-              SimplePlans
-              <span aria-hidden="true" className="ml-0.5 inline-block h-2.5 w-2.5 bg-lime" />
+              <Logo variant="dark" />
             </Link>
 
             <p className="font-display text-xl font-bold">Health insurance, made human.</p>
