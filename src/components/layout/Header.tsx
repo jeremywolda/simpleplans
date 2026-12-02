@@ -1,23 +1,12 @@
 import { useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import Logo from '../common/Logo'
 import PageContainer from './PageContainer'
 
 const navigationLinks = [
-  {
-    label: 'Learn',
-    path: '/insurance-101',
-    color: 'bg-lavender',
-  },
-  {
-    label: 'Calculate',
-    path: '/calculator',
-    color: 'bg-coral',
-  },
-  {
-    label: 'Explore',
-    path: '/scenarios',
-    color: 'bg-golden',
-  },
+  { label: 'Learn', path: '/insurance-101', color: 'bg-lavender' },
+  { label: 'Calculate', path: '/calculator', color: 'bg-coral' },
+  { label: 'Explore', path: '/scenarios', color: 'bg-golden' },
 ]
 
 function Header() {
@@ -37,20 +26,10 @@ function Header() {
     >
       <PageContainer size="wide">
         <div className="flex items-center justify-between gap-4 py-5">
-          <Link
-            to="/"
-            aria-label="SimplePlans home"
-            onClick={() => setMenuOpen(false)}
-            className="font-display text-3xl font-bold tracking-tighter"
-          >
-            SimplePlans
-            <span
-              aria-hidden="true"
-              className="ml-0.5 inline-block h-2.5 w-2.5 border-2 border-ink bg-lime"
-            />
+          <Link to="/" aria-label="SimplePlans home" onClick={() => setMenuOpen(false)}>
+            <Logo />
           </Link>
 
-          {/* Desktop navigation */}
           <nav aria-label="Main navigation" className="hidden md:block">
             <ul className="flex items-center gap-3">
               {navigationLinks.map((link) => (
@@ -73,7 +52,6 @@ function Header() {
             </ul>
           </nav>
 
-          {/* Mobile menu button */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -96,7 +74,6 @@ function Header() {
           </button>
         </div>
 
-        {/* Mobile navigation */}
         <nav
           id={menuId}
           aria-label="Mobile navigation"
