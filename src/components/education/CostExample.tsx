@@ -84,8 +84,10 @@ function CostExample() {
             </h2>
 
             <p className="max-w-2xl text-lg leading-relaxed">
-              Let's pretend you've received a medical bill. Here's how your deductible and
-              coinsurance might determine what you actually owe.
+              Let's pretend you've received a medical bill. Your insurance plan recognizes{' '}
+              {formatCurrency(allowedCost)} as the cost of your care. This is called the allowed
+              amount. Here's how your deductible and coinsurance might determine what you actually
+              owe.
             </p>
           </div>
 
@@ -166,10 +168,10 @@ function CostExample() {
 
           <Callout variant="info" title="A few assumptions.">
             <p className="leading-relaxed">
-              This is a hypothetical example assuming covered, in-network services subject to
-              deductible and coinsurance, no applicable copay, and sufficient remaining
-              out-of-pocket maximum. Your actual costs depend on your specific insurance plan.
-              Premiums are not included in this example.
+              In this example, your care is covered and in-network, your deductible and coinsurance
+              apply, and there's no copay. You also have at least {formatCurrency(patientPayment)}{' '}
+              left before reaching your out-of-pocket maximum. Your actual costs depend on your
+              specific insurance plan. We're not including premiums in this example.
             </p>
           </Callout>
 

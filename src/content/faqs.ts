@@ -20,7 +20,7 @@ export const faqs: FAQEntry[] = [
     answer: [
       'Ah, the sequel nobody asked for.',
       'Your copay might cover the appointment itself, but things like bloodwork, imaging, or other services performed during that appointment may be billed separately.',
-      'Check your Explanation of Benefits to see how each service was processed.',
+      "Check your Explanation of Benefits (EOB) to see how each service was processed. Remember, your EOB isn't a bill. Compare it with your actual medical bill and make sure any payments you've already made are accounted for.",
     ],
     sourceIds: ['healthcare-gov-copayment', 'cms-explanation-of-benefits'],
   },
@@ -43,7 +43,7 @@ export const faqs: FAQEntry[] = [
     answer: [
       'Finally, some good news.',
       'Once you reach your applicable out-of-pocket maximum, your plan generally pays 100% of covered, in-network benefits for the rest of your plan year.',
-      "You'll still have to pay your premiums, and services that aren't covered by your plan can still cost you money.",
+      "You'll still have to pay your premiums. Services that aren't covered by your plan and certain out-of-network expenses can still cost you money.",
     ],
     sourceIds: ['healthcare-gov-out-of-pocket-maximum', 'healthcare-gov-premium'],
   },
@@ -53,9 +53,14 @@ export const faqs: FAQEntry[] = [
     answer: [
       "Not necessarily. A cheap monthly payment doesn't always mean a cheap year.",
       'A plan with lower premiums might leave you paying more when you actually need medical care. A plan with higher premiums might cost you less overall if you expect significant healthcare expenses.',
-      "Look at the whole picture. That's exactly why we built our calculator.",
+      'Look at the whole picture, including premiums, deductibles, copays, coinsurance, and out-of-pocket maximums. Make sure your doctors are in-network and your medications are covered, too.',
+      "Our calculator can help you estimate and compare some of those costs, but there's more to choosing a plan than the numbers alone.",
     ],
-    sourceIds: ['healthcare-gov-premium', 'healthcare-gov-comparing-plans'],
+    sourceIds: [
+      'healthcare-gov-premium',
+      'healthcare-gov-comparing-plans',
+      'healthcare-gov-plan-types',
+    ],
   },
   {
     id: 'lower-deductible',
@@ -84,18 +89,29 @@ export const faqs: FAQEntry[] = [
     question: 'Can I change my health insurance whenever I want?',
     answer: [
       'Usually, no. Most employer-sponsored and Marketplace plans have a specific enrollment window when you can sign up or make changes.',
-      'Certain life events, like getting married, having a baby, or losing qualifying coverage, may give you another opportunity to change plans.',
+      'Certain life events, like getting married, having a baby, or losing qualifying coverage, may give you another opportunity to enroll in or change plans.',
+      "These opportunities have eligibility requirements and deadlines that can vary depending on where you get your insurance. Check with your employer or Marketplace as soon as possible so you don't miss your window.",
     ],
-    sourceIds: ['healthcare-gov-job-based-coverage', 'healthcare-gov-marketplace-comparison'],
+    sourceIds: [
+      'healthcare-gov-job-based-coverage',
+      'healthcare-gov-open-enrollment',
+      'healthcare-gov-special-enrollment',
+      'healthcare-gov-qualifying-life-event',
+    ],
   },
   {
     id: 'doctor-coverage',
     question: 'How do I know if my doctor accepts my insurance?',
     answer: [
-      "Start by checking your insurance company's provider directory, then confirm with your doctor's office.",
-      "Make sure you're asking about your specific plan and network, not just the insurance company. A doctor might accept one plan from an insurer but not another.",
+      "Start by checking your insurance company's provider directory, then confirm with your insurance company and your doctor's office that the doctor is in-network.",
+      "Make sure you're asking about your specific plan and network, not just the insurance company. A doctor might be in-network for one plan from an insurer but not another.",
+      "Accepting your insurance isn't necessarily the same thing as being in-network. That distinction can make a big difference in what you pay.",
     ],
-    sourceIds: ['healthcare-gov-plan-types', 'healthcare-gov-comparing-plans'],
+    sourceIds: [
+      'healthcare-gov-plan-types',
+      'healthcare-gov-comparing-plans',
+      'healthcare-gov-uniform-glossary',
+    ],
   },
   {
     id: 'finding-plan-details',

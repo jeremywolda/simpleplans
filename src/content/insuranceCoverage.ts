@@ -6,13 +6,13 @@ export const coverageOptions: CoverageTopic[] = [
     title: 'Employer-sponsored insurance',
     summary: 'One of the perks of having a job. Hopefully.',
     paragraphs: [
-      "Some employers offer health insurance as part of your benefits. They'll often pick up a portion of the cost, and your share comes out of your paycheck.",
+      "Some employers offer health insurance as part of your benefits. They'll often pick up a portion of the cost, and your share usually comes out of your paycheck.",
       "When it's time to choose a plan, your employer may give you a handful of options. That's where understanding premiums, deductibles, and all that other fun stuff comes in handy.",
     ],
     keyPoints: [
       'Your employer may help pay for your coverage.',
       'You may be able to cover your spouse and children, too.',
-      'You typically choose or change plans during open enrollment or after certain major life events.',
+      'You typically choose or change plans during open enrollment or after certain qualifying life events, like getting married or having a baby.',
     ],
     finePrint:
       'Ask your employer for a Summary of Benefits and Coverage (SBC). Think of it as a cheat sheet for what your plan covers and what you might have to pay.',
@@ -23,18 +23,24 @@ export const coverageOptions: CoverageTopic[] = [
     title: 'Marketplace insurance',
     summary: 'Shopping for insurance without the help of HR.',
     paragraphs: [
-      "If you don't get insurance through work, you can shop for your own plan through the Health Insurance Marketplace. Think of it as an online storefront for health insurance.",
+      'Whether or not you get insurance through work, you can explore plans through the Health Insurance Marketplace. Think of it as an online storefront for health insurance.',
       'Depending on your circumstances, you might qualify for financial assistance that makes your coverage more affordable.',
-      'Marketplace plans come in categories called Bronze, Silver, Gold, and Platinum. These describe how costs are generally shared, not how good your doctors are.',
+      'Marketplace plans come in four metal categories: Bronze, Silver, Gold, and Platinum. These describe how costs are generally shared, not how good your doctors are. Catastrophic plans are another option for certain eligible people.',
     ],
     keyPoints: [
       'You choose and purchase your own insurance plan.',
-      'Financial assistance may be available if you qualify.',
+      'Premium tax credits can help lower your monthly premium if you qualify.',
+      'Some people also qualify for lower deductibles, copays, and other out-of-pocket costs when they choose an eligible Silver plan.',
       'HealthCare.gov can direct you to the Marketplace that serves your state.',
     ],
     finePrint:
-      'You can explore Marketplace coverage even if your employer offers insurance, but access to qualifying, affordable employer coverage may affect your eligibility for financial assistance.',
-    sourceIds: ['healthcare-gov-marketplace-comparison', 'healthcare-gov-comparing-plans'],
+      "If your employer offers coverage that meets federal affordability and minimum coverage standards, you generally won't qualify for Marketplace financial assistance. Eligibility can differ between you and your family members.",
+    sourceIds: [
+      'healthcare-gov-marketplace-comparison',
+      'healthcare-gov-comparing-plans',
+      'healthcare-gov-premium-tax-credit',
+      'healthcare-gov-plan-categories',
+    ],
   },
 ]
 
@@ -48,8 +54,8 @@ export const coverageTopics: CoverageTopic[] = [
       "Let's break them down without making your head explode.",
     ],
     keyPoints: [
-      'PPO (Preferred Provider Organization): More freedom to choose your doctors. You can generally see specialists without a referral and go outside your network, but it usually costs more.',
-      'HMO (Health Maintenance Organization): Usually requires you to stick with a specific group of doctors. You may need your primary care doctor to refer you to a specialist.',
+      'PPO (Preferred Provider Organization): More freedom to choose your doctors. You can generally see specialists without a referral and go outside your network, but out-of-network care usually costs more.',
+      'HMO (Health Maintenance Organization): Usually requires you to stick with a specific group of doctors, except in emergencies. You may need your primary care doctor to refer you to a specialist.',
       'EPO (Exclusive Provider Organization): Generally only covers care within its network, except in emergencies. Check your plan for referral requirements.',
       'POS (Point of Service): Usually gives you some out-of-network options, but requires referrals to see specialists.',
       'HDHP (High-Deductible Health Plan): As the name suggests, a plan with a higher deductible. You may have to pay more upfront when you need care.',
@@ -68,19 +74,20 @@ export const coverageTopics: CoverageTopic[] = [
     summary: 'More people. More math. Sorry.',
     paragraphs: [
       'Individual coverage is insurance for one person. Family coverage can include you and eligible family members.',
-      "Family plans can have two sets of numbers: an individual deductible and a family deductible. Here's where things get a little interesting.",
-      "Imagine a family plan with a $1,000 individual deductible and a $3,000 family deductible. Whether one person can unlock cost-sharing benefits after spending $1,000 depends on how the plan's deductible is structured.",
+      'Family plans may have individual deductibles, a combined family deductible, or both. How those deductibles work together determines when your insurance starts sharing certain healthcare costs.',
+      "There are two common deductible structures worth understanding. Let's look at how each one works.",
     ],
     keyPoints: [
-      'Embedded deductible: Each family member can meet their own deductible. If one person reaches their individual deductible, insurance can start sharing their eligible costs even if the family deductible has not been met.',
-      'Aggregate deductible: The family generally works toward one combined deductible before insurance starts sharing costs for services subject to that deductible.',
+      'Embedded deductible: Imagine your plan has a $1,000 individual deductible and a $3,000 family deductible. If one family member meets their $1,000 deductible, insurance can start sharing their eligible costs. Once the combined family deductible is met, the other family members can also receive those cost-sharing benefits.',
+      'Aggregate deductible: Imagine your plan has one combined $3,000 family deductible. Everyone contributes toward that same amount. Generally, the full $3,000 must be met before insurance starts sharing costs for services subject to that deductible.',
     ],
     finePrint:
-      "Your deductible and out-of-pocket maximum aren't the same thing, and their family coverage rules can work differently. Check both in your plan documents.",
+      'These are simplified examples. Some services may be covered before you meet your deductible. Your out-of-pocket maximum is a separate limit and can follow different family coverage rules. Check both in your plan documents.',
     sourceIds: [
       'healthcare-gov-deductible',
       'healthcare-gov-out-of-pocket-maximum',
       'cms-summary-of-benefits',
+      'cms-family-deductible-guidance',
     ],
   },
   {
@@ -92,11 +99,11 @@ export const coverageTopics: CoverageTopic[] = [
       'Both HSAs and FSAs can help you do that. The catch is that they play by different rules.',
     ],
     keyPoints: [
-      "HSA (Health Savings Account): If you're eligible, you can put money aside with tax advantages to pay for qualifying healthcare expenses. Whatever you don't spend this year stays yours next year. You can even take the account with you when you change jobs.",
-      "FSA (Flexible Spending Account): Usually offered through your employer. You choose how much money to set aside for qualifying expenses. The nice part? Your full annual health FSA election is generally available during your coverage period, even if you haven't contributed all of it yet.",
+      "HSA (Health Savings Account): If you're eligible, you can set aside money with tax advantages to pay for qualifying healthcare expenses. Unused money stays yours, even if you change jobs or switch to a plan that no longer allows you to contribute.",
+      "FSA (Flexible Spending Account): Offered through your employer. You choose how much money to set aside for qualifying expenses. The nice part? You can generally use your full annual health FSA amount for eligible expenses incurred during your coverage period, even if you haven't contributed all of it yet.",
     ],
     finePrint:
-      'Not everyone qualifies to contribute to an HSA. Certain high-deductible plans and qualifying Bronze and Catastrophic plans can work with HSAs, but other eligibility rules apply. FSAs generally have spending deadlines, although some employers offer limited carryovers or extra time to spend the money.',
+      'Not everyone qualifies to contribute to an HSA. Certain high-deductible plans qualify, and starting in 2026, Bronze and Catastrophic Marketplace plans are also HSA-compatible. Other eligibility rules still apply, including restrictions involving Medicare and certain other health coverage. Unlike HSAs, unused FSA money can be forfeited. Some employers allow a limited carryover or give you extra time to spend it.',
     sourceIds: ['irs-publication-969', 'irs-hsa-eligibility-expansion'],
   },
   {
@@ -113,8 +120,12 @@ export const coverageTopics: CoverageTopic[] = [
       'Prescription tiers: Your plan may group medications into different pricing levels. Some medications might cost you very little, while others could cost considerably more.',
     ],
     finePrint:
-      "Before choosing a plan, check whether your doctors and medications are covered. A great-looking deductible doesn't mean much if the care you need isn't covered.",
-    sourceIds: ['healthcare-gov-plan-types', 'healthcare-gov-uniform-glossary'],
+      "Before choosing a plan, check whether your doctors are in-network and your medications are covered. A great-looking deductible doesn't mean much if the care you need isn't covered.",
+    sourceIds: [
+      'healthcare-gov-plan-types',
+      'healthcare-gov-uniform-glossary',
+      'cms-prescription-coverage',
+    ],
   },
   {
     id: 'medical-bills-eob',

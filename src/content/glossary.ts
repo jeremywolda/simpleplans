@@ -5,16 +5,20 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'aggregate-deductible',
     term: 'Aggregate deductible',
     definition:
-      'One combined family deductible. The family generally has to meet that amount before insurance starts sharing costs for services subject to the deductible.',
+      'One combined family deductible. Everyone contributes toward the same amount, which generally must be met before insurance starts sharing costs for services subject to the deductible.',
     aliases: ['Non-embedded deductible'],
     keywords: ['family', 'combined', 'household'],
-    sourceIds: ['healthcare-gov-deductible', 'cms-summary-of-benefits'],
+    sourceIds: [
+      'healthcare-gov-deductible',
+      'cms-summary-of-benefits',
+      'cms-family-deductible-guidance',
+    ],
   },
   {
     id: 'allowed-amount',
     term: 'Allowed amount',
     definition:
-      "The price your insurance plan recognizes for a covered service. It isn't necessarily the price your doctor originally charged.",
+      "The amount your insurance plan recognizes for a covered service. It isn't necessarily the price your doctor originally charged.",
     aliases: ['Approved amount', 'Negotiated rate'],
     keywords: ['price', 'medical bill', 'cost'],
     sourceIds: ['healthcare-gov-uniform-glossary'],
@@ -23,7 +27,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'claim',
     term: 'Claim',
     definition:
-      'A request for payment sent to your insurance company after you receive healthcare services.',
+      'A request for payment sent to your insurance company for healthcare services you receive.',
     keywords: ['bill', 'payment', 'reimbursement'],
     sourceIds: ['healthcare-gov-uniform-glossary'],
   },
@@ -55,7 +59,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'deductible',
     term: 'Deductible',
     definition:
-      'The amount you pay for certain covered services before your insurance starts splitting those costs with you.',
+      'The amount you pay for certain covered services during a plan year before your insurance starts splitting those costs with you.',
     keywords: ['threshold', 'upfront', 'medical expenses'],
     sourceIds: ['healthcare-gov-deductible'],
   },
@@ -63,9 +67,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'embedded-deductible',
     term: 'Embedded deductible',
     definition:
-      'A family deductible structure that lets one family member meet their own deductible without waiting for the entire family to meet its deductible.',
+      'A family deductible structure that lets one family member meet their own deductible and begin sharing eligible costs with insurance before the entire family deductible is met.',
     keywords: ['family', 'individual', 'household'],
-    sourceIds: ['healthcare-gov-deductible', 'cms-summary-of-benefits'],
+    sourceIds: [
+      'healthcare-gov-deductible',
+      'cms-summary-of-benefits',
+      'cms-family-deductible-guidance',
+    ],
   },
   {
     id: 'epo',
@@ -88,7 +96,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'fsa',
     term: 'Flexible Spending Account (FSA)',
     definition:
-      'An employer-sponsored account that lets you set aside money with tax advantages for qualifying expenses. Health FSAs generally have spending deadlines.',
+      'An employer-sponsored account that lets you set aside money with tax advantages for qualifying expenses. Health FSAs generally have spending deadlines, and unused money may be lost.',
     aliases: ['FSA', 'Health FSA'],
     keywords: ['tax', 'savings', 'use it or lose it'],
     sourceIds: ['irs-publication-969'],
@@ -99,13 +107,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     definition: "A fancy word for your insurance plan's list of covered prescription medications.",
     aliases: ['Drug list'],
     keywords: ['medication', 'pharmacy', 'prescription'],
-    sourceIds: ['healthcare-gov-uniform-glossary'],
+    sourceIds: ['healthcare-gov-uniform-glossary', 'cms-prescription-coverage'],
   },
   {
     id: 'hmo',
     term: 'Health Maintenance Organization (HMO)',
     definition:
-      'A type of insurance plan that usually requires you to stick with a specific network of doctors. You may need a referral to see a specialist.',
+      'A type of insurance plan that generally limits coverage to a specific network of doctors, except in emergencies. You may need a referral to see a specialist.',
     aliases: ['HMO'],
     keywords: ['network', 'plan type', 'referral'],
     sourceIds: ['healthcare-gov-plan-types'],
@@ -123,7 +131,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'hsa',
     term: 'Health Savings Account (HSA)',
     definition:
-      "A tax-advantaged piggy bank for qualifying healthcare expenses. If you're eligible to contribute, unused money stays yours year after year.",
+      "A tax-advantaged piggy bank for qualifying healthcare expenses. You must meet certain requirements to contribute, but unused money stays yours year after year, even if you're no longer eligible to contribute.",
     aliases: ['HSA'],
     keywords: ['savings', 'tax', 'rollover', 'account'],
     sourceIds: ['irs-publication-969', 'irs-hsa-eligibility-expansion'],
@@ -132,7 +140,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'hdhp',
     term: 'High-Deductible Health Plan (HDHP)',
     definition:
-      'A plan with a higher deductible. Certain HDHPs meet federal requirements that can allow eligible people to contribute to an HSA.',
+      'A plan with a higher deductible. Certain HDHPs meet federal requirements that can allow eligible people to contribute to an HSA. A high deductible alone does not guarantee HSA eligibility.',
     aliases: ['HDHP', 'High deductible plan'],
     keywords: ['deductible', 'HSA', 'plan type'],
     sourceIds: ['irs-publication-969', 'irs-hsa-eligibility-expansion'],
@@ -152,7 +160,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     definition:
       'The regular window of time when you can sign up for health insurance or change your coverage.',
     keywords: ['deadline', 'sign up', 'annual', 'benefits'],
-    sourceIds: ['healthcare-gov-job-based-coverage'],
+    sourceIds: ['healthcare-gov-job-based-coverage', 'healthcare-gov-open-enrollment'],
   },
   {
     id: 'out-of-network',
@@ -202,10 +210,10 @@ export const glossaryEntries: GlossaryEntry[] = [
     id: 'premium-tax-credit',
     term: 'Premium tax credit',
     definition:
-      'Financial assistance that can help eligible people pay for health insurance purchased through the Marketplace.',
-    aliases: ['PTC', 'APTC', 'Premium subsidy'],
+      'A tax credit that helps eligible people pay for Marketplace health insurance. You can use some or all of your estimated credit in advance to lower your monthly premium. This is called an advance premium tax credit, or APTC.',
+    aliases: ['PTC', 'APTC', 'Premium subsidy', 'Advance premium tax credit'],
     keywords: ['financial assistance', 'discount', 'Marketplace'],
-    sourceIds: ['healthcare-gov-marketplace-comparison'],
+    sourceIds: ['healthcare-gov-marketplace-comparison', 'healthcare-gov-premium-tax-credit'],
   },
   {
     id: 'prescription-tier',
@@ -214,7 +222,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       'A pricing group your insurance plan assigns to medications. Different groups can have different copays or coinsurance amounts.',
     aliases: ['Drug tier', 'Formulary tier'],
     keywords: ['medication', 'pharmacy', 'generic', 'brand name'],
-    sourceIds: ['healthcare-gov-uniform-glossary'],
+    sourceIds: ['healthcare-gov-uniform-glossary', 'cms-prescription-coverage'],
   },
   {
     id: 'prior-authorization',
@@ -232,7 +240,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       'A major life change, like getting married, having a baby, or losing certain health coverage, that may let you enroll in or change insurance outside the usual enrollment window.',
     aliases: ['QLE'],
     keywords: ['marriage', 'baby', 'job loss', 'enrollment'],
-    sourceIds: ['healthcare-gov-job-based-coverage'],
+    sourceIds: ['healthcare-gov-job-based-coverage', 'healthcare-gov-qualifying-life-event'],
   },
   {
     id: 'referral',
@@ -249,7 +257,7 @@ export const glossaryEntries: GlossaryEntry[] = [
       'An opportunity to sign up for or change health insurance outside the regular enrollment window if you meet certain requirements.',
     aliases: ['SEP'],
     keywords: ['life event', 'deadline', 'coverage change'],
-    sourceIds: ['healthcare-gov-job-based-coverage'],
+    sourceIds: ['healthcare-gov-job-based-coverage', 'healthcare-gov-special-enrollment'],
   },
   {
     id: 'sbc',
