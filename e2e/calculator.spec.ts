@@ -222,8 +222,8 @@ test.describe('Calculator', () => {
       ).toBeVisible()
 
       await expect(
-        results.getByText('$11,825.44', {
-          exact: true,
+        results.getByRole('definition').filter({
+          hasText: /^\$11,825\.44$/,
         }),
       ).toBeVisible()
 
@@ -364,88 +364,88 @@ test.describe('Calculator', () => {
         }),
       ).toBeVisible()
     })
+  })
 
-    test('uses family limits for combined family expenses', async ({ page }) => {
-      await selectFamilyCoverage(page)
+  test('uses family limits for combined family expenses', async ({ page }) => {
+    await selectFamilyCoverage(page)
 
-      await selectRadioOption(page, 'The whole family')
+    await selectRadioOption(page, 'The whole family')
 
-      await fillPlan(page, 'A', standardPlan, true)
-      await submitCalculator(page)
+    await fillPlan(page, 'A', standardPlan, true)
+    await submitCalculator(page)
 
-      const results = getResults(page)
+    const results = getResults(page)
 
-      await expect(
-        results.getByText('Family coverage', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('Family coverage', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('Combined family expenses', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('Combined family expenses', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$2,200.00', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('$2,200.00', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$12,500.00', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('$12,500.00', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$18,075.44', {
-          exact: true,
-        }),
-      ).toBeVisible()
-    })
+    await expect(
+      results.getByRole('definition').filter({
+        hasText: /^\$18,075\.44$/,
+      }),
+    ).toBeVisible()
+  })
 
-    test('uses individual limits when modeling one person on family coverage', async ({ page }) => {
-      await selectFamilyCoverage(page)
+  test('uses individual limits when modeling one person on family coverage', async ({ page }) => {
+    await selectFamilyCoverage(page)
 
-      await selectRadioOption(page, 'One person')
+    await selectRadioOption(page, 'One person')
 
-      await fillPlan(page, 'A', standardPlan, true)
-      await submitCalculator(page)
+    await fillPlan(page, 'A', standardPlan, true)
+    await submitCalculator(page)
 
-      const results = getResults(page)
+    const results = getResults(page)
 
-      await expect(
-        results.getByText('Family coverage', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('Family coverage', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$1,100.00', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('$1,100.00', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$6,250.00', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByText('$6,250.00', {
+        exact: true,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$11,825.44', {
-          exact: true,
-        }),
-      ).toBeVisible()
+    await expect(
+      results.getByRole('definition').filter({
+        hasText: /^\$11,825\.44$/,
+      }),
+    ).toBeVisible()
 
-      await expect(
-        results.getByText('$12,500.00', {
-          exact: true,
-        }),
-      ).toHaveCount(0)
-    })
+    await expect(
+      results.getByText('$12,500.00', {
+        exact: true,
+      }),
+    ).toHaveCount(0)
   })
 
   test.describe('Validation', () => {
@@ -808,14 +808,14 @@ test.describe('Calculator', () => {
       await expect(results).toBeVisible()
 
       await expect(
-        results.getByText('$18,075.44', {
-          exact: true,
+        results.getByRole('definition').filter({
+          hasText: /^\$18,075\.44$/,
         }),
       ).toBeVisible()
 
       await expect(
-        results.getByText('$15,688.40', {
-          exact: true,
+        results.getByRole('definition').filter({
+          hasText: /^\$15,688\.40$/,
         }),
       ).toBeVisible()
 

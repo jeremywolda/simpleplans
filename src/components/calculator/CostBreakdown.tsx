@@ -4,6 +4,7 @@ interface CostBreakdownProps {
   planName: string
   annualPremium: number
   estimatedMedicalCost: number
+  scaleMaximum?: number
   className?: string
 }
 
@@ -11,13 +12,16 @@ function CostBreakdown({
   planName,
   annualPremium,
   estimatedMedicalCost,
+  scaleMaximum,
   className = '',
 }: CostBreakdownProps) {
   const total = annualPremium + estimatedMedicalCost
+  const effectiveMaximum = Math.max(scaleMaximum ?? total, total)
 
-  const premiumPercentage = total > 0 ? (annualPremium / total) * 100 : 0
+  const premiumPercentage = effectiveMaximum > 0 ? (annualPremium / effectiveMaximum) * 100 : 0
 
-  const medicalPercentage = total > 0 ? (estimatedMedicalCost / total) * 100 : 0
+  const medicalPercentage =
+    effectiveMaximum > 0 ? (estimatedMedicalCost / effectiveMaximum) * 100 : 0
 
   return (
     <div
@@ -33,23 +37,31 @@ function CostBreakdown({
         {formatCurrency(total)}
       </p>
 
-      <div className="flex h-8 w-full overflow-hidden border-2 border-cream" aria-hidden="true">
-        <div
-          className="bg-lime motion-safe:transition-all"
-          style={{ width: `${premiumPercentage}%` }}
-        />
+      <div className="space-y-2">
+        <div className="flex h-8 w-full overflow-hidden border-2 border-cream" aria-hidden="true">
+          <div
+            className="bg-lime motion-safe:transition-all"
+            style={{ width: `${premiumPercentage}%` }}
+          />
 
-        <div
-          className="bg-lavender motion-safe:transition-all"
-          style={{ width: `${medicalPercentage}%` }}
-        />
+          <div
+            className="bg-lavender motion-safe:transition-all"
+            style={{ width: `${medicalPercentage}%` }}
+          />
+        </div>
+
+        {scaleMaximum !== undefined && (
+          <div className="flex flex-wrap justify-between gap-2 font-mono text-xs">
+            <span>{formatCurrency(0)}</span>
+            <span>{formatCurrency(effectiveMaximum)}</span>
+          </div>
+        )}
       </div>
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 shrink-0 bg-lime" aria-hidden="true" />
-
+            <span aria-hidden="true" className="h-3 w-3 shrink-0 bg-lime" />
             <span>Annual premiums</span>
           </div>
 
@@ -58,9 +70,8 @@ function CostBreakdown({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 shrink-0 bg-lavender" aria-hidden="true" />
-
-            <span>Estimated medical costs</span>
+            <span aria-hidden="true" className="h-3 w-3 shrink-0 bg-lavender" />
+            <span>Estimated out-of-pocket medical costs</span>
           </div>
 
           <span className="font-mono font-bold">{formatCurrency(estimatedMedicalCost)}</span>

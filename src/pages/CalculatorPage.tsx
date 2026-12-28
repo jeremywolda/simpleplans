@@ -27,6 +27,7 @@ function CalculatorPage() {
     updateCoverageType,
     updateExpenseScope,
     updatePlan,
+    updateMedicalExpenses,
     resetCalculator,
     submitForm,
   } = useCalculator()
@@ -222,7 +223,13 @@ function CalculatorPage() {
                 </Callout>
               )}
 
-              {results && <CalculatorResults inputs={submittedInputs} results={results} />}
+              {results && (
+                <CalculatorResults
+                  inputs={submittedInputs}
+                  results={results}
+                  onMedicalExpensesChange={updateMedicalExpenses}
+                />
+              )}
             </div>
           )}
         </PageContainer>

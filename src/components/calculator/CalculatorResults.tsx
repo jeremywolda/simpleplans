@@ -2,14 +2,16 @@ import type { CalculatorResults as CalculatorResultsData } from '../../types/cal
 import type { ValidatedCalculatorInputs } from '../../utils/validateCalculatorForm'
 import { formatCurrency } from '../../utils/formatCurrency'
 import Callout from '../common/Callout'
+import MedicalExpenseSlider from './MedicalExpenseSlider'
 import PlanResultCard from './PlanResultCard'
 
 interface CalculatorResultsProps {
   inputs: ValidatedCalculatorInputs
   results: CalculatorResultsData
+  onMedicalExpensesChange: (value: number) => void
 }
 
-function CalculatorResults({ inputs, results }: CalculatorResultsProps) {
+function CalculatorResults({ inputs, results, onMedicalExpensesChange }: CalculatorResultsProps) {
   const isComparison = results.mode === 'comparison'
 
   const scopeLabel =
@@ -26,6 +28,14 @@ function CalculatorResults({ inputs, results }: CalculatorResultsProps) {
       </Callout>
     )
   }
+
+  const scaleMaximum =
+    results.mode === 'comparison'
+      ? Math.max(
+          results.comparison.planA.premiumPlusOutOfPocketMax,
+          results.comparison.planB.premiumPlusOutOfPocketMax,
+        )
+      : results.estimate.premiumPlusOutOfPocketMax
 
   return (
     <section
@@ -49,42 +59,43 @@ function CalculatorResults({ inputs, results }: CalculatorResultsProps) {
         </p>
       </div>
 
-      <div className="space-y-4 border-2 border-ink bg-white p-5">
+      <div className="border-2 border-ink bg-white p-5">
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
           <span>{coverageLabel}</span>
           <span>{scopeLabel}</span>
         </div>
-
-        <div className="space-y-1">
-          <p className="text-sm">Modeled annual medical expenses</p>
-
-          <p className="break-words font-mono text-3xl font-bold">
-            {formatCurrency(results.medicalExpenses)}
-          </p>
-        </div>
-
-        <p className="text-sm leading-relaxed">
-          Medical expenses represent eligible, covered, in-network costs before insurance cost
-          sharing.
-        </p>
       </div>
 
-      <div className={isComparison ? 'grid items-start gap-8 lg:grid-cols-2' : 'mx-auto max-w-3xl'}>
-        <PlanResultCard
-          identifier="A"
-          plan={inputs.planA}
-          estimate={results.mode === 'single' ? results.estimate : results.comparison.planA}
-          expenseScope={inputs.expenseScope}
-        />
+      <MedicalExpenseSlider value={results.medicalExpenses} onChange={onMedicalExpensesChange} />
 
-        {inputs.mode === 'comparison' && results.mode === 'comparison' && (
+      <div className="space-y-4">
+        <p className="text-sm leading-relaxed">
+          {isComparison
+            ? 'Both cost bars use the same dollar scale, so you can compare their lengths directly.'
+            : 'The cost bar shows your estimated annual cost relative to your annual premiums plus the applicable out-of-pocket maximum.'}
+        </p>
+
+        <div
+          className={isComparison ? 'grid items-start gap-8 lg:grid-cols-2' : 'mx-auto max-w-3xl'}
+        >
           <PlanResultCard
-            identifier="B"
-            plan={inputs.planB}
-            estimate={results.comparison.planB}
+            identifier="A"
+            plan={inputs.planA}
+            estimate={results.mode === 'single' ? results.estimate : results.comparison.planA}
             expenseScope={inputs.expenseScope}
+            scaleMaximum={scaleMaximum}
           />
-        )}
+
+          {inputs.mode === 'comparison' && results.mode === 'comparison' && (
+            <PlanResultCard
+              identifier="B"
+              plan={inputs.planB}
+              estimate={results.comparison.planB}
+              expenseScope={inputs.expenseScope}
+              scaleMaximum={scaleMaximum}
+            />
+          )}
+        </div>
       </div>
 
       {inputs.mode === 'comparison' && results.mode === 'comparison' && (

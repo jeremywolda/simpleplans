@@ -219,7 +219,13 @@ describe('CalculatorResults', () => {
   it('renders the results heading and single-plan estimate', () => {
     const inputs = getSingleInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(
       screen.getByRole('heading', {
@@ -243,7 +249,13 @@ describe('CalculatorResults', () => {
   it('renders both plans in comparison mode', () => {
     const inputs = getComparisonInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(
       screen.getByRole('heading', {
@@ -267,7 +279,13 @@ describe('CalculatorResults', () => {
   it('displays the cost difference when Plan A is less expensive', () => {
     const inputs = getComparisonInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(
       screen.getByText(/Plan A.*Standard PPO.*lower estimated annual cost/i),
@@ -279,7 +297,13 @@ describe('CalculatorResults', () => {
   it('displays the cost difference when Plan B is less expensive', () => {
     const inputs = getComparisonInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs, 10000000)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs, 10000000)}
+      />,
+    )
 
     expect(
       screen.getByText(/Plan B.*Premier PPO.*lower estimated annual cost/i),
@@ -294,7 +318,13 @@ describe('CalculatorResults', () => {
       name: 'Equivalent PPO',
     })
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(screen.getByText(/Both plans have the same estimated annual cost/)).toBeInTheDocument()
   })
@@ -302,7 +332,13 @@ describe('CalculatorResults', () => {
   it('communicates individual coverage', () => {
     const inputs = getSingleInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(screen.getByText('Individual coverage')).toBeInTheDocument()
   })
@@ -310,7 +346,13 @@ describe('CalculatorResults', () => {
   it('communicates combined family expense modeling', () => {
     const inputs = getSingleInputs(familyPlan, 'family')
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(screen.getByText('Family coverage')).toBeInTheDocument()
 
@@ -320,9 +362,21 @@ describe('CalculatorResults', () => {
   it('displays the modeled annual medical expense amount', () => {
     const inputs = getSingleInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs, 1000000)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs, 1000000)}
+      />,
+    )
 
-    expect(screen.getByText('$10,000.00')).toBeInTheDocument()
+    const slider = screen.getByRole('slider', {
+      name: 'Modeled annual medical expenses',
+    })
+
+    expect(slider).toHaveValue('1000000')
+    expect(slider).toHaveAttribute('aria-valuetext', '$10,000.00')
+    expect(screen.getByRole('status')).toHaveTextContent('$10,000.00')
 
     expect(screen.getByText('$8,455.44')).toBeInTheDocument()
   })
@@ -330,7 +384,13 @@ describe('CalculatorResults', () => {
   it('communicates the limitations of the calculation model', () => {
     const inputs = getSingleInputs()
 
-    render(<CalculatorResults inputs={inputs} results={getResults(inputs)} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={getResults(inputs)}
+      />,
+    )
 
     expect(screen.getByText('A little fine print.')).toBeInTheDocument()
 
@@ -341,7 +401,13 @@ describe('CalculatorResults', () => {
     const inputs = getSingleInputs()
     const comparisonResults = getResults(getComparisonInputs())
 
-    render(<CalculatorResults inputs={inputs} results={comparisonResults} />)
+    render(
+      <CalculatorResults
+        onMedicalExpensesChange={() => {}}
+        inputs={inputs}
+        results={comparisonResults}
+      />,
+    )
 
     expect(screen.getByText(/We couldn't match your calculation results/)).toBeInTheDocument()
 

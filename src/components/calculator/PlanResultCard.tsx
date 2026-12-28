@@ -10,9 +10,16 @@ interface PlanResultCardProps {
   plan: InsurancePlan
   estimate: PlanEstimate
   expenseScope: ExpenseScope
+  scaleMaximum?: number
 }
 
-function PlanResultCard({ identifier, plan, estimate, expenseScope }: PlanResultCardProps) {
+function PlanResultCard({
+  identifier,
+  plan,
+  estimate,
+  expenseScope,
+  scaleMaximum,
+}: PlanResultCardProps) {
   const limits = getExpenseLimits(plan, expenseScope)
 
   const details = [
@@ -36,6 +43,7 @@ function PlanResultCard({ identifier, plan, estimate, expenseScope }: PlanResult
         planName={`Plan ${identifier} — ${plan.name}`}
         annualPremium={estimate.annualPremium}
         estimatedMedicalCost={estimate.estimatedMedicalCost}
+        scaleMaximum={scaleMaximum}
       />
 
       <Card variant={identifier === 'A' ? 'lavender' : 'coral'} className="min-w-0 space-y-5">
